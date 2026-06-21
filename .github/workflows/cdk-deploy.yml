@@ -10,7 +10,7 @@ jobs:
   deploy:
     name: CDK Deploy
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event.workflow_run.conclusion == 'success' && vars.DEPLOY_ENV != '' }}
 
     steps:
       - uses: actions/checkout@v4
